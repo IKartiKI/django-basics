@@ -45,6 +45,18 @@
                 <img src="{% static 'images/django.png' %}" height="100" width="100" alt="Django Logo">
 
         </div>
+        {% for i in employees%}
+        <div class="row">
+            <div class="col-md-4">
+                <img src="{{ i.photo.url }}" alt="{{ i.first_name }}" width="100" height="100">
+            </div>
+            <div class="col-md-8">
+                <h5>{{ i.first_name }} {{ i.last_name }}</h5>
+                <p>{{ i.email }}</p>
+                <p>{{ i.position }}</p>
+            </div>
+        </div>
+        {% endfor %}
     </div>
 </body>
 </html>
